@@ -148,7 +148,9 @@ def test_audit_events_cannot_be_mutated_via_api(client, db_session):
     assert put_res.status_code == 405
     assert del_res.status_code == 405
 
-
 def test_production_rejects_default_jwt_secret():
     with pytest.raises(ValidationError):
-        Settings(ENVIRONMENT="production")
+        Settings(
+            ENVIRONMENT="production",
+            JWT_SECRET_KEY="dev-only-change-me-in-env-at-least-32-characters-long",
+        )
